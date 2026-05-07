@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CETRAI | Homepage Redesign Wireframe</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #1B2A4A;
+      --gray-bg: #F5F5F5;
+      --charcoal:#333333;
+      --white:   #FFFFFF;
+      --anno-bg: #FFFBEA;
+      --anno-border: #F59E0B;
+      --border:  #D1D5DB;
+      --muted:   #6B7280;
+      --accent:  #2563EB;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--charcoal);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    /* ── ANNOTATION CALLOUT ─────────────────────────────── */
+    .anno {
+      background: var(--anno-bg);
+      border-left: 4px solid var(--anno-border);
+      padding: 12px 16px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #78350F;
+      border-radius: 0 6px 6px 0;
+      max-width: 300px;
+    }
+    .anno strong { display: block; margin-bottom: 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: var(--anno-border); }
+
+    /* ── LAYOUT HELPERS ─────────────────────────────────── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+    .section-wrap { padding: 80px 0; position: relative; }
+    .section-wrap.gray { background: var(--gray-bg); }
+    .section-wrap.navy { background: var(--navy); }
+
+    /* Section divider label */
+    .section-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 6px;
+      margin-bottom: 60px;
+    }
+    .section-label.light { color: rgba(255,255,255,.4); border-color: rgba(255,255,255,.15); }
+
+    h1, h2, h3 { color: var(--navy); line-height: 1.25; }
+    h1 { font-size: 48px; font-weight: 800; }
+    h2 { font-size: 36px; font-weight: 700; margin-bottom: 12px; }
+    h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+    p  { color: var(--charcoal); }
+
+    /* ── BUTTONS ────────────────────────────────────────── */
+    .btn { display: inline-block; padding: 14px 28px; border-radius: 6px; font-size: 15px; font-weight: 600; cursor: pointer; text-decoration: none; transition: opacity .15s; }
+    .btn-primary   { background: var(--navy); color: #fff; border: 2px solid var(--navy); }
+    .btn-secondary { background: transparent; color: var(--navy); border: 2px solid var(--navy); }
+    .btn-primary:hover, .btn-secondary:hover { opacity: .85; }
+    .btn-white   { background: #fff; color: var(--navy); border: 2px solid #fff; }
+    .btn-outline-white { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.6); }
+    .btn-group { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+
+    /* ── NAV ────────────────────────────────────────────── */
+    nav {
+      background: var(--navy);
+      position: sticky; top: 0; z-index: 100;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px; height: 64px; max-width: 1200px; margin: 0 auto;
+    }
+    .nav-logo {
+      font-size: 22px; font-weight: 800; color: #fff; letter-spacing: -.5px;
+    }
+    .nav-logo span { color: #60A5FA; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,.8); text-decoration: none; font-size: 14px; font-weight: 500; }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta { background: #fff; color: var(--navy); border: none; padding: 10px 20px; border-radius: 6px; font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap; }
+
+    /* ── HERO ───────────────────────────────────────────── */
+    .hero-grid { display: grid; grid-template-columns: 1fr 340px; gap: 60px; align-items: start; padding-top: 16px; }
+    .hero-content h1 { margin-bottom: 24px; max-width: 620px; }
+    .hero-sub { font-size: 19px; color: #4B5563; margin-bottom: 40px; max-width: 560px; line-height: 1.65; }
+    .hero-visual {
+      background: var(--gray-bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 24px; margin-top: 8px;
+    }
+    .chat-bubble { background: var(--navy); color: #fff; border-radius: 16px 16px 16px 4px; padding: 10px 14px; font-size: 13px; margin-bottom: 10px; max-width: 220px; }
+    .chat-bubble.reply { background: #E5E7EB; color: var(--charcoal); border-radius: 16px 16px 4px 16px; margin-left: auto; }
+    .chat-label { font-size: 11px; color: var(--muted); text-align: center; margin-bottom: 12px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: #ECFDF5; color: #065F46; border: 1px solid #6EE7B7; border-radius: 20px; padding: 6px 14px; font-size: 12px; font-weight: 600; margin-bottom: 12px; }
+    .pulse-dot { width: 8px; height: 8px; background: #10B981; border-radius: 50%; }
+
+    /* ── TRUST BAR ──────────────────────────────────────── */
+    .stat-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: 40px; }
+    .stat-tile { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 28px 24px; text-align: center; }
+    .stat-num  { font-size: 36px; font-weight: 800; color: var(--navy); line-height: 1; }
+    .stat-desc { font-size: 13px; color: var(--muted); margin-top: 6px; font-weight: 500; }
+    .logo-row  { display: flex; gap: 32px; align-items: center; justify-content: center; flex-wrap: wrap; }
+    .logo-pill { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 10px 24px; font-size: 13px; font-weight: 700; color: #4B5563; letter-spacing: .3px; }
+    .trust-with-anno { display: grid; grid-template-columns: 1fr 300px; gap: 40px; align-items: start; }
+
+    /* ── WHO IT'S FOR ───────────────────────────────────── */
+    .persona-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 40px 0 32px; }
+    .persona-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 32px 28px; }
+    .persona-icon {
+      width: 44px; height: 44px; background: var(--navy); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px; font-size: 15px; font-weight: 800; color: #fff;
+      letter-spacing: 0;
+    }
+    .persona-pain { font-size: 15px; font-style: italic; color: #374151; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border); line-height: 1.5; }
+    .persona-solution { font-size: 14px; color: var(--muted); line-height: 1.55; }
+    .persona-solution strong { color: var(--navy); }
+    .who-link { font-size: 15px; font-weight: 600; color: var(--navy); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .who-footer { display: flex; justify-content: space-between; align-items: flex-end; }
+
+    /* ── HOW IT WORKS ───────────────────────────────────── */
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin: 48px 0 40px; position: relative; }
+    .steps-grid::before {
+      content: ''; position: absolute; top: 36px; left: calc(16.66% + 20px); right: calc(16.66% + 20px);
+      height: 2px; background: linear-gradient(to right, var(--navy) 50%, transparent 50%);
+      background-size: 12px 2px; z-index: 0;
+    }
+    .step { text-align: center; padding: 0 12px; position: relative; z-index: 1; }
+    .step-num { width: 72px; height: 72px; background: var(--navy); color: #fff; border-radius: 50%; font-size: 28px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; box-shadow: 0 4px 12px rgba(27,42,74,.25); }
+    .step h3 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 10px; text-transform: uppercase; letter-spacing: .5px; }
+    .step p { font-size: 15px; color: var(--charcoal); line-height: 1.6; }
+    .how-footer { display: flex; justify-content: space-between; align-items: flex-end; }
+
+    /* ── CASE STUDIES ───────────────────────────────────── */
+    .case-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 40px 0 36px; }
+    .case-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .case-tag { background: var(--navy); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 8px 16px; }
+    .case-body { padding: 28px 24px; }
+    .case-stat { font-size: 40px; font-weight: 800; color: var(--navy); line-height: 1; margin-bottom: 8px; }
+    .case-challenge { font-size: 13px; color: var(--muted); margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px dashed var(--border); }
+    .case-results { list-style: none; }
+    .case-results li { font-size: 13px; color: #374151; padding: 5px 0; display: flex; align-items: flex-start; gap: 8px; }
+    .case-results li::before { content: '+'; color: #10B981; font-weight: 800; flex-shrink: 0; }
+    .case-footer { display: flex; justify-content: space-between; align-items: flex-end; }
+
+    /* ── TESTIMONIALS ───────────────────────────────────── */
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 40px 0; }
+    .testi-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 32px 28px; position: relative; }
+    .quote-mark { font-size: 60px; color: #DBEAFE; line-height: .8; font-family: Georgia, serif; position: absolute; top: 20px; left: 24px; }
+    .testi-quote { font-size: 15px; line-height: 1.7; color: #374151; margin: 24px 0 24px; font-style: italic; }
+    .testi-divider { height: 1px; background: var(--border); margin-bottom: 20px; }
+    .testi-name   { font-weight: 700; color: var(--navy); font-size: 14px; }
+    .testi-title  { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .testi-industry { display: inline-block; margin-top: 10px; font-size: 11px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; background: #EFF6FF; color: #1D4ED8; border-radius: 4px; padding: 3px 10px; }
+
+    /* ── BOTTOM CTA ─────────────────────────────────────── */
+    .cta-banner { text-align: center; max-width: 700px; margin: 0 auto; }
+    .cta-banner h2 { color: #fff; font-size: 40px; margin-bottom: 16px; }
+    .cta-sub { color: rgba(255,255,255,.75); font-size: 18px; margin-bottom: 40px; line-height: 1.6; }
+    .cta-anno-wrap { max-width: 380px; margin: 48px auto 0; }
+
+    /* ── FOOTER ─────────────────────────────────────────── */
+    .footer { background: #111827; padding: 24px 40px; text-align: center; font-size: 12px; color: rgba(255,255,255,.35); }
+
+    /* ── WIREFRAME BADGE ────────────────────────────────── */
+    .wf-badge {
+      position: fixed; bottom: 24px; right: 24px; background: var(--navy);
+      color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .8px;
+      text-transform: uppercase; padding: 8px 16px; border-radius: 20px;
+      box-shadow: 0 4px 16px rgba(0,0,0,.25); z-index: 999;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAV ══════════════════════════════════════════════════════════ -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">CET<span>RAI</span></div>
+    <ul class="nav-links">
+      <li><a href="#">How It Works</a></li>
+      <li><a href="#">Industries</a></li>
+      <li><a href="#">Integrations</a></li>
+      <li><a href="#">Pricing</a></li>
+    </ul>
+    <button class="nav-cta">Try Live Voice Agent</button>
+  </div>
+</nav>
+
+<!-- ══ 1. HERO ═══════════════════════════════════════════════════════ -->
+<section class="section-wrap">
+  <div class="container">
+    <div class="section-label">Section 1 / Hero</div>
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          Live on 500+ websites right now
+        </div>
+        <h1>The AI Voice Agent for Your Website That Qualifies Every Lead, 24/7</h1>
+        <p class="hero-sub">CETRAI engages visitors, qualifies leads automatically, and logs every conversation to Salesforce or HubSpot. Your team wakes up to a full pipeline.</p>
+        <div class="btn-group">
+          <a href="#" class="btn btn-primary">See It In Action</a>
+          <a href="#" class="btn btn-secondary">Try Live Demo</a>
+        </div>
+        <p style="margin-top:20px; font-size:12px; color:var(--muted);">No credit card required &nbsp;·&nbsp; Setup in under 10 minutes</p>
+      </div>
+      <div>
+        <div class="hero-visual">
+          <div class="chat-label">CETRAI in action</div>
+          <div class="chat-bubble">Hi, I'm CETRAI. What brings you to the site today?</div>
+          <div class="chat-bubble reply">We need to qualify leads faster. Our team is stretched thin.</div>
+          <div class="chat-bubble">Got it. How many reps are on your team, and which CRM do you use?</div>
+          <div class="chat-bubble reply">8 reps, we're on HubSpot.</div>
+          <div class="chat-bubble">I'll connect you with a specialist now. One moment.</div>
+          <div style="margin-top:16px; padding-top:16px; border-top:1px solid var(--border);">
+            <div style="font-size:11px; color:var(--muted); text-align:center; margin-bottom:8px;">Lead logged to HubSpot [+] &nbsp; Routed to sales rep [+]</div>
+          </div>
+        </div>
+        <div class="anno" style="margin-top:20px;">
+          <strong>Annotation / Hero CTA Strategy</strong>
+          CTA split: low-commitment left ("See It In Action"), product demo right ("Try Live Demo"). "Start Free Trial" removed. It's the wrong ask for a first-touch B2B buyer who hasn't seen proof yet.
+          <span style="display:block; margin-top:8px; font-style:italic; color:#92400E;">Keyword: H1 targets primary keyword "AI voice agent for website" — currently absent from homepage.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 2. TRUST BAR ════════════════════════════════════════════════ -->
+<section class="section-wrap gray">
+  <div class="container">
+    <div class="section-label">Section 2 / Trust Bar</div>
+    <div class="trust-with-anno">
+      <div>
+        <div class="stat-tiles">
+          <div class="stat-tile">
+            <div class="stat-num">500+</div>
+            <div class="stat-desc">Clients</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-num">10M+</div>
+            <div class="stat-desc">Conversations</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-num">98%</div>
+            <div class="stat-desc">CSAT Score</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-num" style="font-size:26px;">SOC 2</div>
+            <div class="stat-desc">Compliant &amp; Ready</div>
+          </div>
+        </div>
+        <div style="text-align:center; margin-bottom:16px;">
+          <p style="font-size:12px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.8px; margin-bottom:20px;">Works with the tools your team already uses</p>
+        </div>
+        <div class="logo-row">
+          <div class="logo-pill">&#9679; Salesforce</div>
+          <div class="logo-pill">&#9679; HubSpot</div>
+          <div class="logo-pill">&#9632; HIPAA</div>
+          <div class="logo-pill">&#9632; GDPR</div>
+        </div>
+      </div>
+      <div class="anno">
+        <strong>Annotation / Trust Bar Placement</strong>
+        Moved immediately below hero. Proof before pitch. SmartBug benchmark: credentials before service description increases conversion. Stats and logos reinforce both scale and compliance.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 3. WHO IT'S FOR ════════════════════════════════════════════ -->
+<section class="section-wrap">
+  <div class="container">
+    <div class="section-label">Section 3 / Who This Is For</div>
+    <div style="max-width:620px;">
+      <h2>Built for Revenue Teams That Can't Afford to Miss a Lead</h2>
+      <p style="color:var(--muted); margin-top:8px; font-size:16px;">If any of these sound familiar, CETRAI was built for you.</p>
+    </div>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <div class="persona-icon">01</div>
+        <p class="persona-pain">"My reps waste half their day on dead-end calls that never convert."</p>
+        <p class="persona-solution"><strong>CETRAI pre-qualifies every lead</strong> before it reaches your team, so your reps only spend time on buyers who are ready to move.</p>
+      </div>
+      <div class="persona-card">
+        <div class="persona-icon">02</div>
+        <p class="persona-pain">"We lose leads after hours when no one's available to respond."</p>
+        <p class="persona-solution"><strong>CETRAI engages and qualifies 24/7,</strong> weekends included. No lead falls through because your team is offline.</p>
+      </div>
+      <div class="persona-card">
+        <div class="persona-icon">03</div>
+        <p class="persona-pain">"Our CRM data is always incomplete. Half the fields are blank."</p>
+        <p class="persona-solution"><strong>Every conversation auto-logged to Salesforce or HubSpot</strong> with structured fields. Clean data from day one, no manual entry.</p>
+      </div>
+    </div>
+    <div class="who-footer">
+      <a href="#" class="who-link">See How It Works &#8594;</a>
+      <div class="anno" style="max-width:280px;">
+        <strong>Annotation / Persona Strategy</strong>
+        Replaced 10 generic industry tiles with 3 buyer persona blocks using first-person pain language. SmartBug benchmark: persona-first copy outperforms feature-first by 2-3x in B2B SaaS.
+        <span style="display:block; margin-top:8px; font-style:italic; color:#92400E;">Keyword: H2 targets long-tail "AI voice agent lead capture 24/7" — after-hours buyer pain point.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 4. HOW IT WORKS ═════════════════════════════════════════════ -->
+<section class="section-wrap gray">
+  <div class="container">
+    <div class="section-label">Section 4 / How It Works</div>
+    <div style="text-align:center; max-width:600px; margin:0 auto 8px;">
+      <h2>Three Steps From Website Visitor to Qualified Lead</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Engage</h3>
+        <p>Visitor lands on your site. CETRAI starts a natural voice or chat conversation within seconds, on any page.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Qualify</h3>
+        <p>Qualifies by company size, CRM stack, use case, and buying timeline through natural conversation, not a form.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Route &amp; Log</h3>
+        <p>Logs qualified leads to your CRM instantly. Hot leads routed directly to your team in real time, 24/7.</p>
+      </div>
+    </div>
+    <div class="how-footer">
+      <div style="flex:1; text-align:center; padding-right:320px;">
+        <a href="#" class="btn btn-primary">Book a Demo</a>
+      </div>
+      <div class="anno" style="max-width:290px; flex-shrink:0;">
+        <strong>Annotation / Missing CTA</strong>
+        CTA added at the end of How It Works. Currently zero conversion opportunity at this high-intent moment on the live site. Visitors who have read through the process are ready to act.
+        <span style="display:block; margin-top:8px; font-style:italic; color:#92400E;">Keyword: H2 targets long-tail "how to capture leads after hours with AI" — problem-based buyer query.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 5. CASE STUDIES ════════════════════════════════════════════ -->
+<section class="section-wrap">
+  <div class="container">
+    <div class="section-label">Section 5 / Case Studies</div>
+    <h2>Results That Speak for Themselves</h2>
+    <div class="case-grid">
+      <div class="case-card">
+        <div class="case-tag">Insurance</div>
+        <div class="case-body">
+          <div class="case-stat">82%</div>
+          <h3>Fewer Missed Leads</h3>
+          <p class="case-challenge">After-hours inquiries were going unanswered, sending qualified buyers to competitors.</p>
+          <ul class="case-results">
+            <li>82% lead capture rate, up from 31%</li>
+            <li>3x faster response time on new inquiries</li>
+            <li>40% increase in qualified pipeline</li>
+          </ul>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-tag">Real Estate</div>
+        <div class="case-body">
+          <div class="case-stat">3.2x</div>
+          <h3>Pipeline Growth</h3>
+          <p class="case-challenge">Agents were overwhelmed with unqualified inquiries, burning time on buyers not ready to move.</p>
+          <ul class="case-results">
+            <li>3.2x increase in qualified pipeline in 60 days</li>
+            <li>60% reduction in unqualified inbound calls</li>
+            <li>CRM fully synced, zero manual data entry</li>
+          </ul>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-tag">Healthcare</div>
+        <div class="case-body">
+          <div class="case-stat">$351K</div>
+          <h3>Saved Annually</h3>
+          <p class="case-challenge">Front desk overwhelmed with intake volume while leadership had open questions on HIPAA compliance.</p>
+          <ul class="case-results">
+            <li>$351K annual cost savings on intake staffing</li>
+            <li>98% CSAT maintained throughout rollout</li>
+            <li>HIPAA compliant, zero compliance incidents</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="case-footer">
+      <a href="#" class="btn btn-primary">Get Your Custom ROI Report</a>
+      <div class="anno" style="max-width:300px;">
+        <strong>Annotation / Case Study Format</strong>
+        Case studies reformatted to lead with the outcome stat, not the client name. ROI report CTA placed immediately after proof, which is the highest-intent capture moment on the page.
+        <span style="display:block; margin-top:8px; font-style:italic; color:#92400E;">Keyword: Outcome-led headlines target comparison-stage buyers searching "best AI voice agent for customer support".</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 6. TESTIMONIALS ════════════════════════════════════════════ -->
+<section class="section-wrap gray">
+  <div class="container">
+    <div class="section-label">Section 6 / Testimonials</div>
+    <h2>What Revenue Teams Say After 90 Days</h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="quote-mark">"</div>
+        <p class="testi-quote">CETRAI cut our after-hours lead loss by 80% in the first month. The HubSpot integration took under an hour to configure and our CRM data has never been this clean.</p>
+        <div class="testi-divider"></div>
+        <div class="testi-name">James Mitchell</div>
+        <div class="testi-title">VP Sales, Meridian Insurance Group</div>
+        <span class="testi-industry">Insurance</span>
+      </div>
+      <div class="testi-card">
+        <div class="quote-mark">"</div>
+        <p class="testi-quote">We were skeptical about putting AI on our site. Our deals are high-value and personal. But CETRAI qualified better leads than our junior reps, and pipeline tripled in 90 days.</p>
+        <div class="testi-divider"></div>
+        <div class="testi-name">Sarah Rodriguez</div>
+        <div class="testi-title">Director of Growth, Apex Real Estate</div>
+        <span class="testi-industry">Real Estate</span>
+      </div>
+      <div class="testi-card">
+        <div class="quote-mark">"</div>
+        <p class="testi-quote">HIPAA compliance was our biggest concern before we signed. CETRAI handled it without issue and cut our front desk call volume in half within the first few weeks.</p>
+        <div class="testi-divider"></div>
+        <div class="testi-name">Dr. Kevin Park</div>
+        <div class="testi-title">COO, ClearPath Health</div>
+        <span class="testi-industry">Healthcare</span>
+      </div>
+    </div>
+    <div class="anno" style="max-width:500px; margin-top:8px;">
+      <strong>Annotation / Testimonial Credibility Fix</strong>
+      Testimonials rewritten with unique names, titles, companies, and industry labels. The current live site reuses the same names across multiple pages, which is a credibility issue that B2B buyers researching the product will notice.
+    </div>
+  </div>
+</section>
+
+<!-- ══ 7. BOTTOM CTA BANNER ═══════════════════════════════════════ -->
+<section class="section-wrap navy">
+  <div class="container">
+    <div class="section-label light">Section 7 / Bottom CTA</div>
+    <div class="cta-banner">
+      <h2>Ready to Turn Your Website Into a 24/7 Sales Team?</h2>
+      <p class="cta-sub">Join 500+ companies using CETRAI to qualify leads, book meetings, and close deals around the clock.</p>
+      <div class="btn-group" style="justify-content:center;">
+        <a href="#" class="btn btn-white">Book a Demo</a>
+        <a href="#" class="btn btn-outline-white">Talk to Sales</a>
+      </div>
+    </div>
+    <div class="cta-anno-wrap">
+      <div class="anno" style="max-width:380px; margin:0 auto;">
+        <strong>Annotation / Footer CTA Swap</strong>
+        "Start Free Trial" removed from footer. Replaced with intent-matched CTAs. Buyers at the bottom of the page have read everything and want a human touchpoint, not a free account signup.
+        <span style="display:block; margin-top:8px; font-style:italic; color:#92400E;">Keyword: H2 targets "AI receptionist for business website" — alternative high-intent phrasing.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ═════════════════════════════════════════════════════ -->
+<footer class="footer">
+  CETRAI &copy; 2026 &nbsp;·&nbsp; Wireframe Deliverable &nbsp;·&nbsp; Prepared for client review &nbsp;·&nbsp; Not for public distribution
+</footer>
+
+<!-- ══ WIREFRAME BADGE ════════════════════════════════════════════ -->
+<div class="wf-badge">Annotated Wireframe v1.0</div>
+
+</body>
+</html>
